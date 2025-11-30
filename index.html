@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>آزمون علوم تجربی</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Arial, sans-serif;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    .quiz-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .background-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .sky {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 60%;
+      background: linear-gradient(to bottom, #4A90E2 0%, #87CEEB 100%);
+    }
+
+    .ground {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 40%;
+      background: linear-gradient(to bottom, #81C784 0%, #4CAF50 100%);
+    }
+
+    .cloud {
+      position: absolute;
+      background: white;
+      border-radius: 50px;
+      opacity: 0.9;
+      animation: floatCloud 20s linear infinite;
+    }
+
+    .cloud1 { width: 80px; height: 30px; top: 10%; left: -100px; animation-duration: 25s; }
+    .cloud2 { width: 100px; height: 40px; top: 20%; left: -150px; animation-duration: 30s; }
+    .cloud3 { width: 70px; height: 25px; top: 15%; left: -120px; animation-duration: 35s; }
+
+    @keyframes floatCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 200px)); }
+    }
+
+    .water-waves {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 35%;
+      background: linear-gradient(to bottom, rgba(33, 150, 243, 0.3), rgba(33, 150, 243, 0.1));
+      opacity: 0.5;
+    }
+
+    .decorative-element {
+      position: absolute;
+      font-size: 2.5em;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .element-left { top: 12%; left: 8%; animation-delay: 0s; }
+    .element-right { top: 18%; right: 10%; animation-delay: 1.5s; }
+
+    .content-layer {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3%;
+    }
+
+    .slide-container {
+      width: 100%;
+      max-width: 850px;
+      height: auto;
+      max-height: 90%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      animation: slideAppear 0.6s ease-out;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes slideAppear {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .card {
+      background: white;
+      border-radius: 25px;
+      padding: 6%;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+      border: 4px solid #2196F3;
+    }
+
+    .title-card {
+      text-align: center;
+      border-color: #2196F3;
+    }
+
+    .title-emoji {
+      font-size: 5em;
+      margin-bottom: 20px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .main-title {
+      font-size: 2.8em;
+      color: #2C3E50;
+      margin: 20px 0;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .sub-title {
+      font-size: 1.6em;
+      color: #546E7A;
+      margin-top: 15px;
+    }
+
+    .decorative-line {
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(to right, transparent, #2196F3, transparent);
+      margin: 25px auto;
+    }
+
+    .start-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 18px 45px;
+      font-size: 1.5em;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 25px;
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(102, 126, 234, 0.6);
+    }
+
+    .question-card {
+      border-color: #4CAF50;
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 3px solid #E8F5E9;
+    }
+
+    .question-number {
+      font-size: 1.3em;
+      color: #4CAF50;
+      font-weight: bold;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 12px;
+      background: #E8F5E9;
+      border-radius: 10px;
+      margin: 0 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4CAF50, #81C784);
+      border-radius: 10px;
+      transition: width 0.4s ease;
+      box-shadow: 0 2px 5px rgba(76, 175, 80, 0.3);
+    }
+
+    .question-emoji {
+      font-size: 2.5em;
+    }
+
+    .question-text {
+      font-size: 1.8em;
+      color: #2C3E50;
+      margin: 25px 0;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .options-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .option-btn {
+      background: white;
+      border: 3px solid #E0E0E0;
+      padding: 20px 25px;
+      font-size: 1.4em;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: right;
+      color: #37474F;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .option-btn:hover {
+      border-color: #64B5F6;
+      background: #E3F2FD;
+      transform: translateX(-5px);
+    }
+
+    .option-btn.selected {
+      border-color: #2196F3;
+      background: #BBDEFB;
+    }
+
+    .option-btn.correct {
+      border-color: #4CAF50;
+      background: #C8E6C9;
+      animation: correctPulse 0.6s ease;
+    }
+
+    .option-btn.incorrect {
+      border-color: #F44336;
+      background: #FFCDD2;
+      animation: shake 0.5s ease;
+    }
+
+    @keyframes correctPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .option-emoji {
+      font-size: 1.5em;
+      margin-left: 10px;
+    }
+
+    .next-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.4em;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 25px;
+      box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s ease;
+      font-weight: bold;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .next-btn.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .next-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.6);
+    }
+
+    .result-card {
+      text-align: center;
+      border-color: #FFC107;
+    }
+
+    .result-emoji {
+      font-size: 6em;
+      margin-bottom: 20px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .result-title {
+      font-size: 2.5em;
+      color: #2C3E50;
+      margin: 20px 0;
+      font-weight: bold;
+    }
+
+    .score-display {
+      font-size: 3.5em;
+      color: #2196F3;
+      margin: 25px 0;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .result-message {
+      font-size: 1.6em;
+      color: #546E7A;
+      margin: 20px 0;
+      line-height: 1.6;
+    }
+
+    .retry-btn {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      border: none;
+      padding: 18px 45px;
+      font-size: 1.5em;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 25px;
+      box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+
+    .retry-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(245, 87, 108, 0.6);
+    }
+
+    .feedback-message {
+      margin-top: 15px;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 1.3em;
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .feedback-message.show {
+      opacity: 1;
+    }
+
+    .feedback-message.correct {
+      background: #C8E6C9;
+      color: #2E7D32;
+    }
+
+    .feedback-message.incorrect {
+      background: #FFCDD2;
+      color: #C62828;
+    }
+
+    @media (max-width: 768px) {
+      .main-title { font-size: 2em; }
+      .sub-title { font-size: 1.2em; }
+      .question-text { font-size: 1.4em; }
+      .option-btn { font-size: 1.1em; padding: 15px 20px; }
+      .start-btn, .next-btn, .retry-btn { font-size: 1.2em; padding: 15px 35px; }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="quiz-wrapper">
+   <div class="background-layer">
+    <div class="sky"></div>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+    <div class="ground"></div>
+    <div class="water-waves"></div>
+    <div class="decorative-element element-left">
+     💧
+    </div>
+    <div class="decorative-element element-right">
+     ☀️
+    </div>
+   </div>
+   <div class="content-layer">
+    <div class="slide-container"><!-- Title Slide -->
+     <div class="slide active" id="titleSlide">
+      <div class="card title-card">
+       <div class="title-emoji">
+        💧☁️🌊
+       </div>
+       <h1 class="main-title" id="quizTitle">آزمون علوم تجربی</h1>
+       <div class="decorative-line"></div>
+       <p class="sub-title" id="quizSubtitle">چرخه آب در طبیعت</p><button class="start-btn" id="startBtn">شروع آزمون 🚀</button>
+      </div>
+     </div><!-- Question Slides -->
+     <div class="slide" id="questionSlide">
+      <div class="card question-card">
+       <div class="question-header"><span class="question-number" id="questionNumber">سؤال 1 از 10</span>
+        <div class="progress-bar">
+         <div class="progress-fill" id="progressFill"></div>
+        </div><span class="question-emoji" id="questionEmoji">🤔</span>
+       </div>
+       <h2 class="question-text" id="questionText"></h2>
+       <div class="options-container" id="optionsContainer"></div>
+       <div class="feedback-message" id="feedbackMessage"></div><button class="next-btn" id="nextBtn">سؤال بعدی ⬅️</button>
+      </div>
+     </div><!-- Result Slide -->
+     <div class="slide" id="resultSlide">
+      <div class="card result-card">
+       <div class="result-emoji" id="resultEmoji">
+        🎉
+       </div>
+       <h2 class="result-title" id="resultTitle">تمام شد!</h2>
+       <div class="score-display" id="scoreDisplay">
+        10/10
+       </div>
+       <div class="decorative-line"></div>
+       <p class="result-message" id="resultMessage">عالی! تو یک قهرمان هستی! 🏆</p><button class="retry-btn" id="retryBtn">دوباره امتحان کن 🔄</button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      quiz_title: "آزمون علوم تجربی",
+      quiz_subtitle: "چرخه آب در طبیعت",
+      start_button_text: "شروع آزمون 🚀",
+      perfect_score_message: "عالی! تو یک قهرمان هستی! 🏆",
+      good_score_message: "آفرین! خیلی خوب بود! 🌟",
+      retry_message: "بیا یک بار دیگر امتحان کنیم! 💪",
+      retry_button_text: "دوباره امتحان کن 🔄"
+    };
+
+    const questions = [
+      {
+        emoji: "☀️",
+        text: "گرمای خورشید باعث چه اتفاقی برای آب دریاها می‌شود؟",
+        options: [
+          "یخ می‌زند",
+          "تبخیر می‌شود",
+          "شیرین می‌شود"
+        ],
+        correct: 1
+      },
+      {
+        emoji: "☁️",
+        text: "وقتی بخار آب به بالا می‌رود و سرد می‌شود، چه چیزی تشکیل می‌شود؟",
+        options: [
+          "ابر",
+          "باد",
+          "رنگین‌کمان"
+        ],
+        correct: 0
+      },
+      {
+        emoji: "📖",
+        text: "معنی آیه «وَ جَعَلنا مِنَ‌الماءِ کُلَّ شَیءٍ حَی» چیست؟",
+        options: [
+          "آب را برای نوشیدن آفریدیم",
+          "هر چیز زنده‌ای را از آب پدید آوردیم",
+          "آسمان را آبی آفریدیم"
+        ],
+        correct: 1
+      },
+      {
+        emoji: "🌊",
+        text: "وقتی آب دریا بخار می‌شود، نمک آن چه می‌شود؟",
+        options: [
+          "همراه بخار بالا می‌رود",
+          "در آب باقی می‌ماند",
+          "تبدیل به ابر می‌شود"
+        ],
+        correct: 1
+      },
+      {
+        emoji: "🧂",
+        text: "علت شوری آب دریاها چیست؟",
+        options: [
+          "عبور رودها از خاک‌های شور",
+          "گرمای خورشید",
+          "وجود ماهی‌ها"
+        ],
+        correct: 0
+      },
+      {
+        emoji: "💧",
+        text: "آب شیرین چه ویژگی‌ای دارد؟",
+        options: [
+          "شور است اما تصفیه شده",
+          "بدون نمک و قابل آشامیدن است",
+          "همان آب دریاست"
+        ],
+        correct: 1
+      },
+      {
+        emoji: "👕",
+        text: "لباس خیس در کدام حالت زودتر خشک می‌شود؟",
+        options: [
+          "در سایه",
+          "جلوی باد",
+          "زیر نور آفتاب"
+        ],
+        correct: 2
+      },
+      {
+        emoji: "🌡️",
+        text: "چرا آب در مناطق گرمسیر زودتر تبخیر می‌شود؟",
+        options: [
+          "چون شدت تابش آفتاب بیشتر است",
+          "چون باد بیشتر می‌وزد",
+          "چون آب آنجا شورتر است"
+        ],
+        correct: 0
+      },
+      {
+        emoji: "🌍",
+        text: "به دریاهای بسیار بزرگ چه می‌گویند؟",
+        options: [
+          "دریاچه",
+          "اقیانوس",
+          "خلیج"
+        ],
+        correct: 1
+      },
+      {
+        emoji: "♻️",
+        text: "کدام کار باعث صرفه‌جویی در مصرف آب می‌شود؟",
+        options: [
+          "شستن ماشین با شلنگ",
+          "باز گذاشتن شیر آب موقع مسواک زدن",
+          "شستن ماشین با یک سطل آب"
+        ],
+        correct: 2
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let selectedAnswer = null;
+
+    // Create audio context for sound effects
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    const audioContext = new AudioContext();
+
+    function playSound(type = 'correct') {
+      const oscillator = audioContext.createOscillator();
+      const gainNode = audioContext.createGain();
+      
+      oscillator.connect(gainNode);
+      gainNode.connect(audioContext.destination);
+      
+      if (type === 'correct') {
+        oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime);
+        oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1);
+        oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2);
+        oscillator.type = 'sine';
+        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.4);
+      } else {
+        oscillator.frequency.setValueAtTime(300, audioContext.currentTime);
+        oscillator.frequency.setValueAtTime(200, audioContext.currentTime + 0.15);
+        oscillator.type = 'sine';
+        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.3);
+      }
+    }
+
+    function showSlide(slideId) {
+      document.querySelectorAll('.slide').forEach(slide => {
+        slide.classList.remove('active');
+      });
+      document.getElementById(slideId).classList.add('active');
+    }
+
+    function updateProgress() {
+      const progress = ((currentQuestion + 1) / questions.length) * 100;
+      document.getElementById('progressFill').style.width = progress + '%';
+    }
+
+    function displayQuestion() {
+      const question = questions[currentQuestion];
+      document.getElementById('questionNumber').textContent = `سؤال ${currentQuestion + 1} از ${questions.length}`;
+      document.getElementById('questionEmoji').textContent = question.emoji;
+      document.getElementById('questionText').textContent = question.text;
+      
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+      
+      question.options.forEach((option, index) => {
+        const button = document.createElement('button');
+        button.className = 'option-btn';
+        button.innerHTML = `<span>${option}</span><span class="option-emoji"></span>`;
+        button.onclick = () => selectAnswer(index);
+        optionsContainer.appendChild(button);
+      });
+
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.classList.remove('visible');
+      
+      // Update button text for last question
+      if (currentQuestion === questions.length - 1) {
+        nextBtn.textContent = 'مشاهده نتیجه 🎉';
+      } else {
+        nextBtn.textContent = 'سؤال بعدی ⬅️';
+      }
+      
+      document.getElementById('feedbackMessage').classList.remove('show', 'correct', 'incorrect');
+      selectedAnswer = null;
+      updateProgress();
+    }
+
+    function selectAnswer(index) {
+      if (selectedAnswer !== null) return;
+      
+      selectedAnswer = index;
+      const question = questions[currentQuestion];
+      const buttons = document.querySelectorAll('.option-btn');
+      const feedbackMessage = document.getElementById('feedbackMessage');
+      
+      buttons[index].classList.add('selected');
+      
+      setTimeout(() => {
+        if (index === question.correct) {
+          buttons[index].classList.add('correct');
+          buttons[index].querySelector('.option-emoji').textContent = '✅';
+          feedbackMessage.textContent = 'آفرین! درست است! 🎉';
+          feedbackMessage.classList.add('show', 'correct');
+          playSound('correct');
+          score++;
+        } else {
+          buttons[index].classList.add('incorrect');
+          buttons[index].querySelector('.option-emoji').textContent = '❌';
+          buttons[question.correct].classList.add('correct');
+          buttons[question.correct].querySelector('.option-emoji').textContent = '✅';
+          feedbackMessage.textContent = 'اشکالی نداره! بیا سؤال بعدی رو امتحان کنیم 💪';
+          feedbackMessage.classList.add('show', 'incorrect');
+          playSound('incorrect');
+        }
+        
+        document.getElementById('nextBtn').classList.add('visible');
+      }, 300);
+    }
+
+    function nextQuestion() {
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        displayQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function startQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      selectedAnswer = null;
+      showSlide('questionSlide');
+      displayQuestion();
+    }
+
+    function showResults() {
+      const config = window.elementSdk?.config || defaultConfig;
+      const percentage = (score / questions.length) * 100;
+      
+      document.getElementById('scoreDisplay').textContent = `${score}/${questions.length}`;
+      
+      let emoji, message;
+      if (percentage === 100) {
+        emoji = '🏆';
+        message = config.perfect_score_message || defaultConfig.perfect_score_message;
+      } else if (percentage >= 60) {
+        emoji = '🌟';
+        message = config.good_score_message || defaultConfig.good_score_message;
+      } else {
+        emoji = '💪';
+        message = config.retry_message || defaultConfig.retry_message;
+      }
+      
+      document.getElementById('resultEmoji').textContent = emoji;
+      document.getElementById('resultMessage').textContent = message;
+      
+      showSlide('resultSlide');
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      selectedAnswer = null;
+      showSlide('titleSlide');
+    }
+
+    document.getElementById('startBtn').addEventListener('click', startQuiz);
+    document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+    document.getElementById('retryBtn').addEventListener('click', restartQuiz);
+
+    async function onConfigChange(config) {
+      document.getElementById('quizTitle').textContent = config.quiz_title || defaultConfig.quiz_title;
+      document.getElementById('quizSubtitle').textContent = config.quiz_subtitle || defaultConfig.quiz_subtitle;
+      document.getElementById('startBtn').textContent = config.start_button_text || defaultConfig.start_button_text;
+      document.getElementById('retryBtn').textContent = config.retry_button_text || defaultConfig.retry_button_text;
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        onConfigChange: onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["quiz_title", config.quiz_title || defaultConfig.quiz_title],
+          ["quiz_subtitle", config.quiz_subtitle || defaultConfig.quiz_subtitle],
+          ["start_button_text", config.start_button_text || defaultConfig.start_button_text],
+          ["perfect_score_message", config.perfect_score_message || defaultConfig.perfect_score_message],
+          ["good_score_message", config.good_score_message || defaultConfig.good_score_message],
+          ["retry_message", config.retry_message || defaultConfig.retry_message],
+          ["retry_button_text", config.retry_button_text || defaultConfig.retry_button_text]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a6925741089370a',t:'MTc2NDQ5MzE0MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
